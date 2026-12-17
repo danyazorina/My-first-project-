@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <title>Ночь без сна — медицинский хоррор</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen">
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topline"><span>АРХИВ СЛУЧАЕВ / 001</span><span>МЕДИЦИНСКОЕ ДОСЬЕ</span></header>
+    <section class="intro" id="intro">
+      <p class="eyebrow">РЕДКОЕ НАСЛЕДСТВЕННОЕ ЗАБОЛЕВАНИЕ</p>
+      <h1>НОЧЬ<br><em>БЕЗ СНА</em></h1>
+      <p class="subtitle">Фатальная семейная бессонница</p>
+      <button id="startButton" class="start">НАЧАТЬ ИССЛЕДОВАНИЕ</button>
+      <p class="hint">Нажми, чтобы запустить анимацию и звук</p>
+    </section>
+    <section class="story hidden" id="story" aria-live="polite">
+      <div class="orb-wrap"><div class="orb"><div class="brain">◉</div></div><div class="scanline"></div></div>
+      <p class="counter" id="counter">01 / 05</p>
+      <h2 id="heading">СОН НЕ ПРИХОДИТ</h2>
+      <p id="caption">Редкое заболевание постепенно лишает человека способности нормально спать.</p>
+      <div class="progress"><span id="progress"></span></div>
+      <button id="restartButton" class="restart">ПОВТОРИТЬ</button>
+    </section>
+    <footer><span>УЧЕБНЫЙ ВИЗУАЛЬНЫЙ ПРОЕКТ</span><span>ЗВУК: ОРИГИНАЛЬНЫЙ СИНТЕЗ</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
