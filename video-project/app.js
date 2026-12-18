@@ -31,14 +31,14 @@ function startSound() {
   if (!AudioCtx) return;
   audioContext = new AudioCtx();
   master = audioContext.createGain();
-  master.gain.value = 0.14;
+  master.gain.value = 0.22;
   master.connect(audioContext.destination);
-  [55, 55.8, 82.4].forEach((frequency, i) => {
+  [110, 164.8, 220].forEach((frequency, i) => {
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
     oscillator.type = i === 1 ? "triangle" : "sine";
     oscillator.frequency.value = frequency;
-    gain.gain.value = i === 2 ? 0.28 : 0.55;
+    gain.gain.value = i === 2 ? 0.16 : 0.32;
     oscillator.connect(gain);
     gain.connect(master);
     oscillator.start();
