@@ -31,14 +31,14 @@ function startSound() {
   if (!AudioCtx) return;
   audioContext = new AudioCtx();
   master = audioContext.createGain();
-  master.gain.value = 0.045;
+  master.gain.value = 0.14;
   master.connect(audioContext.destination);
   [55, 55.8, 82.4].forEach((frequency, i) => {
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
     oscillator.type = i === 1 ? "triangle" : "sine";
     oscillator.frequency.value = frequency;
-    gain.gain.value = i === 2 ? 0.16 : 0.35;
+    gain.gain.value = i === 2 ? 0.28 : 0.55;
     oscillator.connect(gain);
     gain.connect(master);
     oscillator.start();
@@ -64,7 +64,9 @@ function startSequence() {
   story.classList.remove("hidden");
   showScene(sceneIndex);
   if (!audioContext) startSound();
-  if (audioContext && audioContext.state === "suspended") audioContext.resume();
+  if (audioContext && audioContext.state !== "running") {
+    audioContext.resume().catch((error) => console.warn("Audio could not start:", error));
+  }
   timer = setInterval(() => {
     sceneIndex += 1;
     if (sceneIndex >= scenes.length) {
